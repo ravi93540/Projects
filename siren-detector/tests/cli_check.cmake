@@ -1,0 +1,13 @@
+# Invoked by CTest: generate a WAV, run siren_detect --expect, propagate failure.
+set(args --type ${TYPE} --dur 8 -o ${OUT})
+if(NOISE)
+  list(APPEND args --noise ${NOISE} --snr ${SNR})
+endif()
+execute_process(COMMAND ${GEN} ${args} RESULT_VARIABLE rc OUTPUT_QUIET)
+if(rc)
+  message(FATAL_ERROR "gen_signal failed")
+endif()
+execute_process(COMMAND ${DET} ${OUT} --expect ${EXPECT} RESULT_VARIABLE rc)
+if(rc)
+  message(FATAL_ERROR "siren_detect expectation '${EXPECT}' failed")
+endif()

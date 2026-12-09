@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "configure", "type": "shell", "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release", "problemMatcher": [] },
+    { "label": "build", "type": "shell", "command": "cmake --build build -j", "dependsOn": "configure", "group": { "kind": "build", "isDefault": true }, "problemMatcher": ["$gcc"] },
+    { "label": "test", "type": "shell", "command": "ctest --test-dir build --output-on-failure", "dependsOn": "build", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "validate (synthetic sweep)", "type": "shell", "command": "cmake --build build --target validate", "dependsOn": "build", "problemMatcher": [] },
+    { "label": "sanitizer build + test (ASan+UBSan)", "type": "shell",
+      "command": "cmake -S . -B build-asan -DSIREN_SANITIZE=address,undefined -DCMAKE_BUILD_TYPE=Debug && cmake --build build-asan -j && ctest --test-dir build-asan --output-on-failure", "problemMatcher": [] }
+  ]
+}
